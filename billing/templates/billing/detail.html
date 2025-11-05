@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bill detail</title>
+    <link rel="stylesheet" href="/static/billing/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Bill #{{ bill.pk }}</h1>
+      <div class="billArea">
+        <div><strong>Shop:</strong> {{ bill.shop_address }}</div>
+        <div><strong>Date:</strong> {{ bill.created_at }}</div>
+        <div><strong>Email:</strong> {{ bill.email }}</div>
+        
+        <hr style="margin: 20px 0; border: 1px solid #ddd;">
+        
+        <h3>Items:</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+          <thead>
+            <tr style="background: #f5f5f5; border-bottom: 2px solid #ddd;">
+              <th style="padding: 10px; text-align: left;">Product</th>
+              <th style="padding: 10px; text-align: center;">Unit Price</th>
+              <th style="padding: 10px; text-align: center;">Quantity</th>
+              <th style="padding: 10px; text-align: right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in bill.items.all %}
+              <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;">{{ item.product_name }}</td>
+                <td style="padding: 10px; text-align: center;">₹{{ item.unit_price }}</td>
+                <td style="padding: 10px; text-align: center;">{{ item.quantity }}</td>
+                <td style="padding: 10px; text-align: right;">₹{{ item.subtotal }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 4px; margin-top: 20px;">
+          <strong style="font-size: 18px;">Total Amount: ₹{{ bill.total }}</strong>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        {% if pdf_url %}
+          <button type="button" onclick="printPDF()" style="background: #ff9f00; color: white; text-transform: uppercase; letter-spacing: 0.5px;">🖨️ Print Invoice</button>
+        {% endif %}
+        {% if bill.email %}
+          <button onclick="sendViaEmail()" id="sendEmailBtn" style="background: #388e3c; color: white; text-transform: uppercase; letter-spacing: 0.5px;">📧 Send via Email</button>
+        {% else %}
+          <button disabled style="text-transform: uppercase; letter-spacing: 0.5px;">No email provided</button>
+        {% endif %}
+        <button onclick="deleteBill()" style="background: #ff6161; color: white; text-transform: uppercase; letter-spacing: 0.5px;">🗑️ Delete Bill</button>
+        <a href="{% url 'billing:list' %}"><button type="button" style="background: #2874f0; text-transform: uppercase; letter-spacing: 0.5px;">← Back to List</button></a>
+      </div>
+      
+      <!-- Hidden iframe for printing -->
+      <iframe id="printFrame" style="display: none;"></iframe>
+      
+      <script>
+        function printPDF() {
+          const iframe = document.getElementById('printFrame');
+          iframe.src = '{{ pdf_url }}';
+          iframe.onload = function() {
+            iframe.contentWindow.print();
+          };
+        }
+        
+        async function sendViaEmail() {
+          const btn = document.getElementById('sendEmailBtn');
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          
+          try {
+            console.log('Attempting to send email...');
+            const response = await fetch(`?send_email=true`);
+            console.log('Response status:', response.status);
+            
+            const contentType = response.headers.get('content-type');
+            console.log('Content type:', contentType);
+            
+            if (contentType && contentType.includes('application/json')) {
+              const result = await response.json();
+              console.log('Result:', result);
+              
+              if (result.success) {
+                alert('✓ Bill sent successfully to {{ bill.email }}!');
+              } else {
+                alert('✗ Error sending email: ' + result.message);
+              }
+            } else {
+              const text = await response.text();
+              console.log('Non-JSON response:', text);
+              alert('✗ Unexpected response format. Check console for details.');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('✗ Error: ' + error.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Send via Email';
+          }
+        }
+        
+        async function deleteBill() {
+          if (!confirm('Are you sure you want to delete this bill? This action cannot be undone.')) {
+            return;
+          }
+          
+          try {
+            const response = await fetch('{% url "billing:delete" bill.pk %}', {
+              method: 'POST',
+              headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+              }
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+              alert('Bill deleted successfully');
+              window.location.href = '{% url "billing:list" %}';
+            } else {
+              alert('Failed to delete bill: ' + result.message);
+            }
+          } catch (error) {
+            alert('Error: ' + error.message);
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>

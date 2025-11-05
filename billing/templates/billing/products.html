@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="/static/billing/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Manage Products</h1>
+      
+      <div class="row" style="margin-bottom: 20px;">
+        <a href="{% url 'billing:product_add' %}"><button type="button">Add New Product</button></a>
+        <a href="{% url 'billing:index' %}"><button type="button">Back to Home</button></a>
+      </div>
+
+      {% if products %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+          <thead>
+            <tr style="background: #2874f0; color: white;">
+              <th style="padding: 14px; text-align: left; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Product Name</th>
+              <th style="padding: 14px; text-align: left; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Unit Price</th>
+              <th style="padding: 14px; text-align: left; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Shop Address</th>
+              <th style="padding: 14px; text-align: center; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr style="border-bottom: 1px solid #f0f0f0;">
+                <td style="padding: 14px; font-size: 14px;">{{ product.name }}</td>
+                <td style="padding: 14px; font-size: 14px; font-weight: 500;">₹{{ product.unit_price }}</td>
+                <td style="padding: 14px; font-size: 13px; color: #878787;">{{ product.shop_address }}</td>
+                <td style="padding: 14px; text-align: center;">
+                  <a href="{% url 'billing:product_edit' product.pk %}">
+                    <button type="button" 
+                            style="background: #2874f0; color: white; border: none; padding: 7px 16px; cursor: pointer; border-radius: 2px; margin-right: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500;">
+                      Edit
+                    </button>
+                  </a>
+                  <button onclick="deleteProduct({{ product.pk }})" 
+                          style="background: #ff6161; color: white; border: none; padding: 7px 16px; cursor: pointer; border-radius: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500;">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No products available. <a href="{% url 'billing:product_add' %}">Add your first product</a></p>
+      {% endif %}
+    </main>
+
+    <script>
+      async function deleteProduct(productId) {
+        if (!confirm('Are you sure you want to delete this product?')) {
+          return;
+        }
+        
+        try {
+          const response = await fetch(`/products/${productId}/delete/`, {
+            method: 'POST',
+            headers: {
+              'X-CSRFToken': '{{ csrf_token }}'
+            }
+          });
+          
+          const result = await response.json();
+          if (result.success) {
+            location.reload();
+          } else {
+            alert('Failed to delete product: ' + result.message);
+          }
+        } catch (error) {
+          alert('Error: ' + error.message);
+        }
+      }
+    </script>
+  </body>
+</html>

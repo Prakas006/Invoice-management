@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="/static/billing/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Edit Product</h1>
+      
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      
+      <form method="post" style="max-width: 500px;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Product Name:</label>
+          <input type="text" name="name" value="{{ product.name }}" required 
+                 style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;" />
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Unit Price (Rs.):</label>
+          <input type="number" name="unit_price" value="{{ product.unit_price }}" step="0.01" required 
+                 style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;" />
+        </div>
+        
+        <div class="row" style="margin-top: 30px;">
+          <button type="submit" 
+                  style="background: #fb641b; color: white; border: none; padding: 12px 24px; cursor: pointer; border-radius: 2px; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">
+            Update Product
+          </button>
+          <a href="{% url 'billing:products' %}">
+            <button type="button" 
+                    style="background: #878787; color: white; border: none; padding: 12px 24px; cursor: pointer; border-radius: 2px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">
+              Cancel
+            </button>
+          </a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

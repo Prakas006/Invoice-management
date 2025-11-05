@@ -1,0 +1,226 @@
+:root {
+    --primary: #ff9f00;
+    --primary-dark: #fb8c00;
+    --secondary: #2874f0;
+    --accent: #fb641b;
+    --success: #388e3c;
+    --bg: #f1f3f6;
+    --card: #ffffff;
+    --text: #212121;
+    --text-muted: #878787;
+    --border: #e0e0e0;
+    --shadow: 0 2px 4px rgba(0,0,0,0.08);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.16);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Roboto', 'Arial', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0;
+}
+
+h2, h3 {
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+section {
+    background: var(--card);
+    border-radius: 2px;
+    padding: 20px;
+    margin: 12px 0;
+    box-shadow: var(--shadow);
+    border: none;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px 0;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 14px;
+}
+
+input[type=text],
+input[type=email],
+input[type=number] {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    background: var(--card);
+}
+
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=number]:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: none;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    box-shadow: var(--shadow);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background: #bdbdbd;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.billArea {
+    margin-top: 20px;
+    padding: 24px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+}
+
+.billArea div {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.billArea strong {
+    color: var(--primary);
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    background: var(--card);
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+}
+
+ul li:hover {
+    box-shadow: var(--shadow-md);
+}
+
+ul li a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+ul li a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.messages {
+    margin-bottom: 24px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 400;
+    border-left: 4px solid;
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #e53935;
+}
+
+.message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #43a047;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+table th {
+    background: #fafafa;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
